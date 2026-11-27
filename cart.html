@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart  - Chodek</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/vars.css">
+<link rel="stylesheet" href="css/style_extra.css">
+<link rel="stylesheet" href="css/cta_like.css">
+<link rel="stylesheet" href="css/lucide-enhanced.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+
+<body class="page-cart">
+
+
+    <!--NAVBAR-->
+    <header class="navbar">
+        <div class="logo"><i data-lucide="shopping-bag" class="nav-icon" aria-hidden="true"></i> Your Cart</div>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i data-lucide="menu" class="nav-icon" aria-hidden="true"></i></button>
+        <nav class="nav-links">
+            <a href="index.html"><i data-lucide="home" aria-hidden="true"></i> Home</a>
+            <a href="menu.html"><i data-lucide="menu" aria-hidden="true"></i> Menu</a>
+            <a href="signup.html"><i data-lucide="user-plus" aria-hidden="true"></i> Sign up</a>
+        </nav>
+        <div class="nav-actions" style="display: flex; align-items: center; gap: 8px;">
+            <button class="icon-btn-nav" type="button" aria-label="Notifications" onclick="showPopup('No new notifications.')"><i data-lucide="bell" aria-hidden="true"></i></button>
+            <button class="icon-btn-nav" type="button" aria-label="Favorites" onclick="window.location.href='menu.html'"><i data-lucide="heart" aria-hidden="true"></i></button>
+            <button class="icon-btn-nav" type="button" aria-label="Settings" onclick="showPopup('Settings opening...')"><i data-lucide="settings" aria-hidden="true"></i></button>
+            <button class="icon-btn-nav" type="button" aria-label="Toggle Theme" onclick="showPopup('Dark mode toggled locally!')"><i data-lucide="moon" aria-hidden="true"></i></button>
+        </div>
+    </header>
+
+    <!--CART CONTENT-->
+    <section class="cart">
+        <h2>Your Cart is Empty</h2>
+        <p>Looks like you haven't added anything to your cart yet.</p>
+        <a href="menu.html" class="btn cta-like">Browse Menu</a>
+
+    </section>
+
+    <!--TOTAL-->
+    <h2 id="totalprice" class="total">Total:₦0</h2>
+
+
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,135 @@
+/* Featured images slider */
+
+/*
+  menu.html uses:
+    .menu-slider
+      .menu-slider-track
+        .menu-slide
+
+  Your original CSS used:
+    .slider / .slider-track / .slide
+
+  This file now supports BOTH class sets by aliasing selectors.
+*/
+
+.featured {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  color: var(--text);
+  padding: 14px 18px 24px;
+}
+
+.featured-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.featured-title h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.featured-title span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Container styling */
+.slider,
+.menu-slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+}
+
+/* Track animation */
+.slider-track,
+.menu-slider-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  padding: 14px;
+  animation-name: slide-x;
+  animation-duration: 22s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+/* Pause animation for users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .slider-track,
+  .menu-slider-track {
+    animation: none;
+  }
+}
+
+/* Do not pause on hover (continuous motion) */
+
+/* Slide cards */
+.slide,
+.menu-slide {
+  width: 280px;
+  flex: 0 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+.slide img,
+.menu-slide img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 0.6s ease;
+}
+
+.slide:hover img,
+.menu-slide:hover img {
+  transform: scale(1.08);
+}
+
+.slide::after,
+.menu-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,0.35));
+}
+
+.slide-caption,
+.menu-slide-caption {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  color: #fff;
+  font-weight: 800;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+
+@keyframes slide-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (max-width: 768px) {
+  .slide,
+  .menu-slide {
+    width: 220px;
+  }
+  .slide img,
+  .menu-slide img {
+    height: 150px;
+  }
+}
+
+

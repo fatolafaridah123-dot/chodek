@@ -1,0 +1,70 @@
+/* CHODEK - Lucide icon theming + hover animations */
+
+:root {
+  --icon-stroke: currentColor;
+  --icon-size: 20px;
+}
+
+/* Base icon style (apply to all Lucide placeholders) */
+[data-lucide] {
+  display: inline-block;
+  color: var(--icon-color, var(--primary));
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+/* Lucide SVGs inserted by lucide.createIcons() */
+[data-lucide] svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  fill: none;
+}
+
+.nav-icon,
+.inline-icon,
+.cat-icon,
+.btn-icon {
+  color: var(--page-primary, var(--primary));
+}
+
+/* Make icons match premium theme */
+.nav-toggle .nav-icon,
+.nav-icon {
+  filter: drop-shadow(0 8px 18px rgba(255, 107, 0, 0.18));
+}
+
+/* Hover animation */
+[data-lucide].hover-lift,
+.nav-toggle:hover [data-lucide],
+.nav-links a:hover .nav-icon,
+.inline-icon:hover,
+.cat-icon:hover,
+.btn:hover .btn-icon {
+  transform: translateY(-1px) scale(1.04);
+  transition: transform 180ms ease, filter 180ms ease;
+  filter: drop-shadow(0 12px 26px rgba(123, 44, 191, 0.18));
+}
+
+/* Smooth focus ring for icon buttons */
+.nav-toggle:focus-visible {
+  outline: 3px solid rgba(123, 44, 191, 0.45);
+  outline-offset: 3px;
+}
+
+/* Optional: consistent icon alignment */
+.inline-icon {
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+.cat-icon {
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+.btn-icon {
+  vertical-align: middle;
+  margin-right: 10px;
+}
+

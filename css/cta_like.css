@@ -1,0 +1,52 @@
+/* Upgraded buttons for navigation/actions (safe isolated styles) */
+
+.btn.cta-like{
+  position: relative;
+  overflow: hidden;
+}
+
+.btn.cta-like::before{
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    120deg,
+    rgba(255,183,3,0.55),
+    rgba(123,44,191,0.45),
+    rgba(123,44,191,0.45)
+  );
+  opacity: 0.35;
+  z-index: -1;
+  filter: blur(14px);
+  transition: opacity 220ms ease;
+}
+
+.btn.cta-like::after{
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -40%;
+  width: 80%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.55),
+    transparent
+  );
+  transform: rotate(18deg) translateX(-160%);
+  transition: transform 520ms ease;
+}
+
+.btn.cta-like:hover::after{
+  transform: rotate(18deg) translateX(260%);
+}
+
+.btn.cta-like:hover::before{
+  opacity: 0.55;
+}
+
+.btn.cta-like{
+  padding: 12px 22px;
+}
+

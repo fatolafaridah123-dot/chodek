@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Chodek Menu</title>
+
+<link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/vars.css">
+<link rel="stylesheet" href="css/style_extra.css">
+<link rel="stylesheet" href="css/lucide-enhanced.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+
+
+<body class="page-menu">
+
+
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo"><i data-lucide="pizza" class="nav-icon" aria-hidden="true"></i> Chodek Menu</div>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i data-lucide="menu" class="nav-icon" aria-hidden="true"></i></button>
+        <nav class="nav-links">
+            <a href="index.html"><i data-lucide="home" aria-hidden="true"></i> Home</a>
+            <a href="cart.html"><i data-lucide="shopping-cart" aria-hidden="true"></i> Cart</a>
+            <a href="signup.html"><i data-lucide="user-plus" aria-hidden="true"></i> Sign up</a>
+        </nav>
+        <div class="nav-actions" style="display: flex; align-items: center; gap: 8px;">
+            <button class="icon-btn-nav" type="button" aria-label="Notifications" onclick="showPopup('No new notifications.')"><i data-lucide="bell" aria-hidden="true"></i></button>
+            <button class="icon-btn-nav" type="button" aria-label="Favorites" onclick="window.location.reload()"><i data-lucide="heart" aria-hidden="true"></i></button>
+            <button class="icon-btn-nav" type="button" aria-label="Settings" onclick="showPopup('Settings opening...')"><i data-lucide="settings" aria-hidden="true"></i></button>
+            <button class="icon-btn-nav" type="button" aria-label="Toggle Theme" onclick="showPopup('Dark mode toggled locally!')"><i data-lucide="moon" aria-hidden="true"></i></button>
+        </div>
+    </header>
+
+    <!-- MENU TITLE -->
+    <section class="hero">
+
+        <h2>
+            Delicious Meals
+        </h2>
+
+        <p>
+            Choose your favorite food
+        </p>
+
+
+
+
+    </section>
+
+    <!-- SEARCH -->
+    <div class="premium-search" style="margin-top: 25px; margin-bottom: 10px;">
+        <i data-lucide="search" class="search-icon-inside" aria-hidden="true"></i>
+        <input type="text" id="searchInput" placeholder="Search for delicious food...">
+    </div>
+
+    <!-- CATEGORY FILTERS -->
+    <section class="category-filters" aria-label="Food categories">
+        <a class="category-filter" href="menu.html?category=All" aria-pressed="true" data-category="All"><i data-lucide="layout-grid" class="inline-icon" aria-hidden="true"></i> All</a>
+        <a class="category-filter" href="menu.html?category=Fast%20Food" aria-pressed="false" data-category="Fast Food"><i data-lucide="pizza" class="inline-icon" aria-hidden="true"></i> Fast Food</a>
+        <a class="category-filter" href="menu.html?category=Nigerian" aria-pressed="false" data-category="Nigerian"><i data-lucide="soup" class="inline-icon" aria-hidden="true"></i> Nigerian</a>
+        <a class="category-filter" href="menu.html?category=Intercontinental" aria-pressed="false" data-category="Intercontinental"><i data-lucide="globe" class="inline-icon" aria-hidden="true"></i> Intercontinental</a>
+        <a class="category-filter" href="menu.html?category=Drinks%20%26%20Desserts" aria-pressed="false" data-category="Drinks & Desserts"><i data-lucide="coffee" class="inline-icon" aria-hidden="true"></i> Drinks</a>
+    </section>
+
+    <!-- FOODS SLIDER (HORIZONTAL) -->
+    <section class="menu-slider" aria-label="Featured slider">
+        <div class="menu-slider-track" id="menuSlider">
+            <div class="menu-slide" data-feature-id="3">
+                <img src="asset/pizza1.jpg" alt="Pizza" loading="lazy">
+                <div class="menu-slide-caption">Pizza</div>
+            </div>
+            <div class="menu-slide" data-feature-id="1">
+                <img src="asset/burger1.jpg" alt="Burger" loading="lazy">
+                <div class="menu-slide-caption">Burger</div>
+            </div>
+            <div class="menu-slide" data-feature-id="10">
+                <img src="asset/friedrice1.jpg" alt="Fried Rice" loading="lazy">
+                <div class="menu-slide-caption">Fried Rice</div>
+            </div>
+            <div class="menu-slide" data-feature-id="22">
+                <img src="asset/steak1.jpg" alt="Steak" loading="lazy">
+                <div class="menu-slide-caption">Steak</div>
+            </div>
+            <div class="menu-slide" data-feature-id="26">
+                <img src="asset/milkshake1.jpg" alt="Milkshake" loading="lazy">
+                <div class="menu-slide-caption">Milkshake</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOODS WILL APPEAR HERE -->
+    <section id="foodList" class="food-container"></section>
+
+    <!-- FOOTER / ABOUT (moved from top to bottom) -->
+    <footer class="site-footer" aria-label="About Chodek">
+        <section class="about" aria-label="About Chodek">
+            <div class="about-inner">
+                <h2>About Chodek</h2>
+                <p>
+                    Chodek is your food delivery spot built around bold Nigerian flavor—Fast Food classics, Nigerian favorites,
+                    and Intercontinental meals, all made to satisfy your cravings.
+                </p>
+                <p>
+                    We focus on fresh preparation and quick delivery, so your order arrives hot, packed, and ready to eat.
+                </p>
+
+                <div class="about-bullets" role="list">
+                <div role="listitem">Fresh ingredients & great portions</div>
+                <div role="listitem">Quick delivery you can count on</div>
+                <div role="listitem">Nigerian & Intercontinental variety</div>
+
+                </div>
+            </div>
+        </section>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+

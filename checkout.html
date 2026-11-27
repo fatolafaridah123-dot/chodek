@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Chodek</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/vars.css">
+    <link rel="stylesheet" href="css/style_extra.css">
+    <link rel="stylesheet" href="css/cta_like.css">
+    <link rel="stylesheet" href="css/lucide-enhanced.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="page-checkout">
+
+    <!-- LOADING OVERLAY -->
+    <div id="page-loader" class="page-loader" aria-hidden="true">
+        <div class="loader-card">
+            <div class="loader-spinner" aria-hidden="true"></div>
+            <div class="loader-bar" aria-hidden="true"></div>
+            <div class="loader-text">Loading...</div>
+        </div>
+    </div>
+
+    <!--NAVBAR-->
+    <header class="navbar">
+        <div class="logo"><i data-lucide="credit-card" class="nav-icon" aria-hidden="true"></i> Checkout</div>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i data-lucide="menu" class="nav-icon" aria-hidden="true"></i></button>
+        <nav class="nav-links">
+            <a href="index.html"><i data-lucide="home" aria-hidden="true"></i> Home</a>
+            <a href="menu.html"><i data-lucide="menu" aria-hidden="true"></i> Menu</a>
+            <a href="cart.html"><i data-lucide="shopping-cart" aria-hidden="true"></i> Cart</a>
+            <a href="signup.html"><i data-lucide="user-plus" aria-hidden="true"></i> Sign up</a>
+        </nav>
+        <div class="nav-actions" style="display: flex; align-items: center; gap: 8px;">
+            <button class="icon-btn-nav" type="button" aria-label="Notifications" onclick="showPopup('No new notifications.')"><i data-lucide="bell" aria-hidden="true"></i></button>
+            <button class="icon-btn-nav" type="button" aria-label="Favorites" onclick="window.location.href='menu.html'"><i data-lucide="heart" aria-hidden="true"></i></button>
+            <button class="icon-btn-nav" type="button" aria-label="Settings" onclick="showPopup('Settings opening...')"><i data-lucide="settings" aria-hidden="true"></i></button>
+            <button class="icon-btn-nav" type="button" aria-label="Toggle Theme" onclick="showPopup('Dark mode toggled locally!')"><i data-lucide="moon" aria-hidden="true"></i></button>
+        </div>
+    </header>
+
+    <div style="width: min(1100px, 100%); margin: 0 auto; padding: 20px 18px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px;">
+        <!--CHECKOUT FORM-->
+        <section class="checkout" style="margin: 0; width: 100%;">
+            <h2>Checkout Details</h2>
+            <form style="display: flex; flex-direction: column; gap: 14px;">
+                <h3 style="margin: 10px 0 0 0; border-bottom: 1px solid rgba(11, 18, 32, 0.1); padding-bottom: 6px;"><i data-lucide="map-pin" aria-hidden="true"></i> Shipping Information</h3>
+
+                
+                <div>
+                    <label for="name" style="font-weight: bold; font-size: 14px; display: block; margin-bottom: 4px;">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Full Name" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc;">
+                </div>
+
+                <div>
+                    <label for="email" style="font-weight: bold; font-size: 14px; display: block; margin-bottom: 4px;">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Email Address" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc;">
+                </div>
+
+                <div>
+                    <label for="address" style="font-weight: bold; font-size: 14px; display: block; margin-bottom: 4px;">Address:</label>
+                    <textarea id="address" name="address" placeholder="Delivery Address" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; height: 80px; resize: none;"></textarea>
+                    <button type="button" id="useLocationBtn" style="margin-top: 6px; background: rgba(14, 165, 233, 0.1); border: 1px solid var(--accent, #0ea5e9); color: var(--accent, #0ea5e9); padding: 8px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"><i data-lucide="crosshair" aria-hidden="true"></i> Use Live GPS Location</button>
+
+                </div>
+
+                <div>
+                    <label for="phone_number" style="font-weight: bold; font-size: 14px; display: block; margin-bottom: 4px;">Phone Number:</label>
+                    <input type="text" id="phone_number" name="phone_number" placeholder="Phone Number" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc;">
+                </div>
+
+                <div>
+                    <label for="riderSelect" style="font-weight: bold; font-size: 14px; display: block; margin-bottom: 4px;"><i data-lucide="bike" aria-hidden="true"></i> Assign a Delivery Rider</label>
+
+                    <select id="riderSelect" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; background: white; font-weight: bold;">
+                        <option value="Emeka">Emeka (Top Speed - 3 yrs exp)</option>
+                        <option value="Aisha">Aisha (Super Friendly - 2 yrs exp)</option>
+                        <option value="Chinedu">Chinedu (Extra Care - 4 yrs exp)</option>
+                        <option value="Fatima">Fatima (Extremely Punctual - 1 yr exp)</option>
+
+                    </select>
+                </div>
+
+                <h3 style="margin: 20px 0 0 0; border-bottom: 1px solid rgba(11, 18, 32, 0.1); padding-bottom: 6px;"><i data-lucide="credit-card" aria-hidden="true"></i> Secure Card Payment</h3>
+
+                
+                <div>
+                    <label for="cardNumber" style="font-weight: bold; font-size: 14px; display: block; margin-bottom: 4px;">Card Number:</label>
+                    <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; letter-spacing: 1px;">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                    <div>
+                        <label for="cardExpiry" style="font-weight: bold; font-size: 14px; display: block; margin-bottom: 4px;">Expiry Date:</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/YY" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; text-align: center;">
+                    </div>
+                    <div>
+                        <label for="cardCvv" style="font-weight: bold; font-size: 14px; display: block; margin-bottom: 4px;">CVV:</label>
+                        <input type="password" id="cardCvv" placeholder="***" required maxlength="4" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; text-align: center;">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn cta-like" style="margin-top: 15px; width: 100%;"><i data-lucide="send" aria-hidden="true"></i> Place Order</button>
+
+            </form>
+        </section>
+
+        <!--RIGHT PANEL (SUMMARY & PROMOS)-->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            <!--ORDER SUMMARY-->
+            <section class="order-summary" style="margin: 0; width: 100%;">
+                <h2>Order Summary</h2>
+                <p>Loading order data...</p>
+            </section>
+
+            <!--PROMO CODES-->
+            <section class="order-summary" style="margin: 0; width: 100%;">
+                <h2>Promo Codes</h2>
+
+                <p style="font-size: 13px; margin-bottom: 12px; opacity: 0.9;">Have a coupon? Enter it below to redeem your special discount!</p>
+                <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                    <input type="text" id="promoCode" placeholder="PROMOCODE" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #ccc; text-transform: uppercase;">
+
+                    <button type="button" id="applyPromoBtn" class="theme-toggle" style="padding: 10px 14px; cursor: pointer; background: var(--primary); border: none; font-weight: bold; color: #fff; border-radius: 8px;">Apply</button>
+                </div>
+                <div id="promoStatus" style="font-size: 12px; font-weight: bold;"></div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+      (function () {
+        try {
+          const k = 'chodek_refresh_splash_shown';
+          const already = sessionStorage.getItem(k);
+          if (!already) {
+            sessionStorage.setItem(k, '1');
+            sessionStorage.setItem('chodek_refresh_return_to', 'checkout.html');
+            window.location.replace('loading.html');
+          }
+        } catch (e) {
+          // fail open
+        }
+      })();
+    </script>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

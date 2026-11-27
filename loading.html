@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loading - Chodek</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/vars.css" />
+  <link rel="stylesheet" href="css/style_extra.css" />
+  <link rel="stylesheet" href="css/lucide-enhanced.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    /* Epic food splash (self-contained, minimal impact on the rest of the app) */
+    body.loading-body {
+      overflow: hidden;
+      margin: 0;
+      background: #FFF8F0;
+    }
+
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      z-index: 999999;
+      background:
+        radial-gradient(900px 520px at 10% 0%, rgba(255, 107, 0, 0.15), transparent 60%),
+        radial-gradient(800px 540px at 95% 20%, rgba(255, 159, 28, 0.12), transparent 55%),
+        radial-gradient(900px 560px at 50% 100%, rgba(123, 44, 191, 0.10), transparent 60%),
+        linear-gradient(180deg, rgba(255,248,240,0.5), rgba(255,248,240,1));
+    }
+
+    .intro-content {
+      width: min(1050px, 94vw);
+      height: min(620px, 84vh);
+      position: relative;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    .splash-bg {
+      position: absolute;
+      inset: -60px;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255, 183, 3, 0.25), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.20), transparent 48%),
+        radial-gradient(circle at 55% 85%, rgba(167, 139, 250, 0.17), transparent 52%);
+      animation: splashGlow 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes splashGlow {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    .splash-title {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+      z-index: 5;
+      color: rgba(255,255,255,0.96);
+      font-weight: 950;
+      letter-spacing: 0.2px;
+      text-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    }
+
+    .splash-title .brand {
+      font-size: clamp(26px, 4vw, 46px);
+    }
+
+    .splash-title .tag {
+      font-size: clamp(14px, 2.2vw, 18px);
+      opacity: 0.85;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Two food layers that “splash against each other” */
+    .food-layer {
+      position: absolute;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 40px 110px rgba(0,0,0,0.55);
+      transform: translateZ(0);
+      will-change: transform, opacity;
+    }
+
+    .food-layer.back {
+      width: min(720px, 82vw);
+      height: min(420px, 48vh);
+      left: 50%;
+      top: 52%;
+      transform: translate(-60%, -35%) rotate(-8deg) scale(1.0);
+      opacity: 0.98;
+      filter: saturate(1.15) contrast(1.05);
+    }
+
+    .food-layer.front {
+      width: min(520px, 64vw);
+      height: min(360px, 44vh);
+      left: 50%;
+      top: 52%;
+      transform: translate(-18%, -44%) rotate(10deg) scale(1.0);
+      opacity: 0.98;
+      filter: saturate(1.25) contrast(1.07);
+    }
+
+    .food-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      transition: transform 400ms ease;
+    }
+
+    .splash-animation .food-layer.back {
+      animation: foodBack 1.8s cubic-bezier(.2,.9,.2,1) both;
+    }
+
+    .splash-animation .food-layer.front {
+      animation: foodFront 1.8s cubic-bezier(.2,.9,.2,1) both;
+    }
+
+    @keyframes foodBack {
+      0%   { transform: translate(-60%, -35%) rotate(-8deg) scale(0.92); opacity: 0; }
+      35%  { opacity: 1; }
+      60%  { transform: translate(-55%, -38%) rotate(-10deg) scale(1.02); }
+      100% { transform: translate(-58%, -40%) rotate(-9deg) scale(0.98); opacity: 1; }
+    }
+
+    @keyframes foodFront {
+      0%   { transform: translate(-18%, -44%) rotate(10deg) scale(0.88); opacity: 0; }
+      22%  { opacity: 1; }
+      55%  { transform: translate(-40%, -50%) rotate(18deg) scale(1.06); }
+      72%  { transform: translate(-32%, -47%) rotate(14deg) scale(1.02); }
+      100% { transform: translate(-28%, -45%) rotate(12deg) scale(0.99); opacity: 1; }
+    }
+
+    /* Splash particles */
+    .splash-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.95;
+    }
+
+    .particle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 183, 3, 0.65);
+      box-shadow: 0 0 22px rgba(255, 183, 3, 0.35);
+      transform: translate(-50%, -50%);
+      animation: particlePop 900ms ease-out both;
+    }
+
+    @keyframes particlePop {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
+      25% { opacity: 0.95; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; }
+    }
+
+    .splash-arc {
+      position: absolute;
+      left: 50%;
+      top: 60%;
+      width: 640px;
+      height: 320px;
+      transform: translate(-50%, -50%) rotate(-6deg);
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(closest-side, rgba(255, 107, 0, 0.35), transparent 62%),
+        radial-gradient(closest-side, rgba(14, 165, 233, 0.25), transparent 66%);
+      filter: blur(1px);
+      animation: arcIn 1.5s ease-out both;
+    }
+
+    @keyframes arcIn {
+      0% { opacity: 0; transform: translate(-50%, -52%) rotate(-10deg) scale(0.96); }
+      35% { opacity: 1; }
+      70% { opacity: 0.85; }
+      100% { opacity: 0; transform: translate(-50%, -56%) rotate(-5deg) scale(1.04); }
+    }
+
+    .splash-footer {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: rgba(255,255,255,0.88);
+      font-weight: 850;
+    }
+
+    .progress-pill {
+      flex: 1;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-pill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      background: linear-gradient(90deg, var(--primary, #ffb703), var(--primary-2, #ff6b00));
+      transform: translateX(-120%);
+      animation: progressSweep 1.55s ease-in-out infinite;
+    }
+
+    @keyframes progressSweep {
+      0% { transform: translateX(-120%); }
+      60% { transform: translateX(120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    .intro-subtext {
+      margin: 0;
+      font-size: clamp(14px, 2.2vw, 18px);
+      white-space: nowrap;
+    }
+
+    /* Hide after redirect */
+    .intro-screen.is-exiting {
+      animation: exitFade 420ms ease forwards;
+    }
+
+    @keyframes exitFade {
+      to { opacity: 0; visibility: hidden; }
+    }
+  </style>
+</head>
+<body class="page-loading loading-body">
+  <div class="intro-screen" role="status" aria-live="polite">
+    <div class="intro-content splash-animation">
+      <div class="splash-bg"></div>
+
+      <div class="splash-title">
+        <div class="brand"><i data-lucide="pizza" class="inline-icon" aria-hidden="true"></i> Chodek</div>
+        <div class="tag">Warming up…</div>
+      </div>
+
+      <!-- Back + Front food layers (splash against each other) -->
+      <div class="food-layer back" aria-hidden="true">
+        <img src="asset/friedrice1.jpg" alt="" loading="eager" />
+      </div>
+      <div class="food-layer front" aria-hidden="true">
+        <img src="asset/pizza1.jpg" alt="" loading="eager" />
+      </div>
+
+      <div class="splash-arc" aria-hidden="true"></div>
+
+      <div class="splash-particles" aria-hidden="true">
+        <div class="particle" style="left:56%; top:58%; background: rgba(255, 183, 3, 0.75); --dx:-90px; --dy:-40px;"></div>
+        <div class="particle" style="left:48%; top:61%; background: rgba(14, 165, 233, 0.55); --dx:-40px; --dy:-70px; animation-delay:60ms;"></div>
+        <div class="particle" style="left:44%; top:56%; background: rgba(167, 139, 250, 0.55); --dx:-10px; --dy:-55px; animation-delay:120ms;"></div>
+        <div class="particle" style="left:60%; top:55%; background: rgba(255, 107, 0, 0.62); --dx:70px; --dy:-20px; animation-delay:100ms;"></div>
+        <div class="particle" style="left:52%; top:66%; background: rgba(255, 183, 3, 0.55); --dx:40px; --dy:10px; animation-delay:70ms;"></div>
+      </div>
+
+      <div class="splash-footer">
+        <div class="intro-subtext">Preparing your delicious experience…</div>
+        <div class="progress-pill" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Ensure a smooth transition even if images take longer.
+      const splash = document.querySelector('.intro-screen');
+
+      // Two images that "splash against each other".
+      const foodA = document.querySelector('.food-layer.back img');
+      const foodB = document.querySelector('.food-layer.front img');
+
+      const pool = [
+        'asset/friedrice1.jpg',
+        'asset/pizza1.jpg',
+        'asset/burger1.jpg',
+        'asset/sharwama1.jpg',
+        'asset/chickenwings1.jpg',
+        'asset/jollofrice1.jpg',
+        'asset/steak1.jpg',
+        'asset/milkshake1.jpg'
+      ];
+
+      // Randomize for epicness.
+      function pickTwo() {
+        const a = pool[Math.floor(Math.random() * pool.length)];
+        let b = pool[Math.floor(Math.random() * pool.length)];
+        if (b === a) b = pool[(pool.indexOf(a) + 1) % pool.length];
+        return [a, b];
+      }
+
+      const [a, b] = pickTwo();
+      if (foodA) foodA.src = a;
+      if (foodB) foodB.src = b;
+
+      const preload = [a, b].map(src => new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = src;
+      }));
+
+      function redirect() {
+        // IMPORTANT: ensure scrolling is enabled on the next page.
+        document.body.classList.remove('loading-body');
+
+        if (splash) splash.classList.add('is-exiting');
+        // Give the exit animation a short moment.
+        const returnTo = sessionStorage.getItem('chodek_refresh_return_to') || 'index.html';
+        sessionStorage.removeItem('chodek_refresh_return_to');
+        setTimeout(() => {
+          window.location.href = returnTo;
+        }, 260);
+      }
+
+      Promise.all(preload).then(() => {
+        // Keep it fast, but epic.
+        const minDelay = 1200;
+        const started = performance.now();
+        const wait = Math.max(0, minDelay - (performance.now() - started));
+        setTimeout(redirect, wait);
+      });
+
+      // Hard fallback: if something is slow, don't get stuck.
+      setTimeout(redirect, 2200);
+
+      // Initialize Lucide icons on splash load
+      if (window.lucide && window.lucide.createIcons) {
+        window.lucide.createIcons();
+      }
+    })();
+  </script>
+</body>
+</html>
+
+

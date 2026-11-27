@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHODEK – Admin Dashboard</title>
+
+  <!-- Existing design-system stylesheet (do not edit) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Dashboard specific stylesheet -->
+  <link rel="stylesheet" href="admin.css" />
+
+  <!-- Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.1/dist/lucide.min.js"></script>
+</head>
+<body class="admin-dashboard">
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <h2>CHODEK</h2>
+    </div>
+    <ul class="sidebar-menu">
+      <li data-target="dashboard"><i data-lucide="home"></i>Dashboard</li>
+      <li data-target="food-management"><i data-lucide="utensils"></i>Food Management</li>
+      <li data-target="orders"><i data-lucide="shopping-bag"></i>Orders</li>
+      <li data-target="users"><i data-lucide="users"></i>Users</li>
+      <li data-target="riders"><i data-lucide="bike"></i>Riders</li>
+      <li data-target="reviews"><i data-lucide="star"></i>Reviews</li>
+      <li data-target="deals"><i data-lucide="tag"></i>Deals</li>
+      <li data-target="settings"><i data-lucide="settings"></i>Settings</li>
+      <li data-target="logout"><i data-lucide="log-out"></i>Logout</li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Dashboard cards -->
+    <section id="dashboard" class="section active">
+      <h1 class="section-title">Dashboard</h1>
+      <div class="cards">
+        <div class="card card-primary">
+          <div class="card-icon"><i data-lucide="shopping-cart"></i></div>
+          <div class="card-info">
+            <h3>Total Orders</h3>
+            <p>1 428</p>
+          </div>
+        </div>
+
+        <div class="card card-secondary">
+          <div class="card-icon"><i data-lucide="dollar-sign"></i></div>
+          <div class="card-info">
+            <h3>Total Revenue</h3>
+            <p>$23 690</p>
+          </div>
+        </div>
+
+        <div class="card card-primary">
+          <div class="card-icon"><i data-lucide="users"></i></div>
+          <div class="card-info">
+            <h3>Total Users</h3>
+            <p>5 621</p>
+          </div>
+        </div>
+
+        <div class="card card-secondary">
+          <div class="card-icon"><i data-lucide="layout"></i></div>
+          <div class="card-info">
+            <h3>Total Foods</h3>
+            <p>312</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Food Management -->
+    <section id="food-management" class="section">
+      <h1 class="section-title">Food Management</h1>
+      <button class="btn btn-primary add-food">Add Food</button>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="food-tbody">
+            <!-- rows will be injected via JS -->
+          </tbody>
+        </table>
+    </section>
+
+    <!-- Orders -->
+    <section id="orders" class="section">
+      <h1 class="section-title">Orders</h1>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Customer</th><th>Food</th><th>Amount</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody">
+            <!-- rows will be injected via JS -->
+          </tbody>
+        </table>
+    </section>
+
+    <!-- Users -->
+    <section id="users" class="section">
+      <h1 class="section-title">Users</h1>
+        <table class="data-table">
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th></tr>
+          </thead>
+          <tbody id="users-tbody">
+            <!-- rows will be injected via JS -->
+          </tbody>
+        </table>
+    </section>
+
+    <!-- Riders -->
+    <section id="riders" class="section">
+      <h1 class="section-title">Riders</h1>
+        <table class="data-table">
+          <thead>
+            <tr><th>Name</th><th>Phone</th><th>Status</th></tr>
+          </thead>
+          <tbody id="riders-tbody">
+            <!-- rows will be injected via JS -->
+          </tbody>
+        </table>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section">
+      <h1 class="section-title">Reviews</h1>
+        <table class="data-table">
+          <thead>
+            <tr><th>Customer</th><th>Review</th><th>Rating</th></tr>
+          </thead>
+          <tbody id="reviews-tbody">
+            <!-- rows will be injected via JS -->
+          </tbody>
+        </table>
+    </section>
+
+    <!-- Deals -->
+    <section id="deals" class="section">
+      <h1 class="section-title">Deals</h1>
+        <table class="data-table">
+          <thead>
+            <tr><th>Deal</th><th>Discount</th><th>Expiry</th></tr>
+          </thead>
+          <tbody id="deals-tbody">
+            <!-- rows will be injected via JS -->
+          </tbody>
+        </table>
+    </section>
+
+    <!-- Settings (placeholder) -->
+    <section id="settings" class="section">
+      <h1 class="section-title">Settings</h1>
+      <p>Settings content goes here.</p>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+  <script>
+    // Auto‑initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>

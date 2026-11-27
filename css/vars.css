@@ -1,0 +1,135 @@
+/* Theme variables + per-page palettes */
+
+:root {
+  /* Base palette (fallback) */
+  --bg: #FFF8F0; /* warm cream */
+  --surface: #ffffff;
+  --text: #000000;
+  --muted: rgba(0, 0, 0, 0.65);
+
+  /* Brand palette */
+  --primary: #FF6B00;
+  --primary-2: #FF9F1C;
+  --accent: #7B2CBF;
+  --accent-2: #7B2CBF;
+
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 15px 35px rgba(255, 107, 0, 0.25);
+  --shadow-premium: 0 15px 35px rgba(123, 44, 191, 0.15);
+  --card-bg: #ffffff;
+  --radius: 18px;
+
+  /* Per-page vars (defaults; overridden by body classes) */
+  --page-bg: var(--bg);
+  --page-surface: var(--surface);
+  --page-text: var(--text);
+  --page-muted: var(--muted);
+
+  --page-primary: var(--primary);
+  --page-primary-2: var(--primary-2);
+  --page-accent: var(--accent);
+  --page-accent-2: var(--accent-2);
+}
+
+/* Per-page theming (applied via body classes) */
+body.page-home {
+  --page-bg: #FFF8F0;
+  --page-surface: #ffffff;
+  --page-text: #000000;
+  --page-muted: rgba(0, 0, 0, 0.65);
+  --page-primary: #FF6B00;
+  --page-primary-2: #FF9F1C;
+  --page-accent: #7B2CBF;
+  --page-accent-2: #7B2CBF;
+}
+
+body.page-menu {
+  --page-bg: #FFF4D6;
+  --page-surface: #ffffff;
+  --page-text: #000000;
+  --page-muted: rgba(0, 0, 0, 0.65);
+  --page-primary: #FF6B00;
+  --page-primary-2: #FF9F1C;
+  --page-accent: #7B2CBF;
+  --page-accent-2: #7B2CBF;
+}
+
+body.page-cart {
+  --page-bg: #F1FFF1;
+  --page-surface: #ffffff;
+  --page-text: #000000;
+  --page-muted: rgba(0, 0, 0, 0.65);
+  --page-primary: #FF6B00;
+  --page-primary-2: #FF9F1C;
+  --page-accent: #7B2CBF;
+  --page-accent-2: #7B2CBF;
+}
+
+body.page-checkout {
+  --page-bg: #FFF8F0;
+  --page-surface: #ffffff;
+  --page-text: #000000;
+  --page-muted: rgba(0, 0, 0, 0.65);
+  --page-primary: #FF6B00;
+  --page-primary-2: #FF9F1C;
+  --page-accent: #7B2CBF;
+  --page-accent-2: #7B2CBF;
+}
+
+body.page-login {
+  --page-bg: #F7F0FF;
+  --page-surface: #ffffff;
+  --page-text: #000000;
+  --page-muted: rgba(0, 0, 0, 0.65);
+  --page-primary: #FF6B00;
+  --page-primary-2: #FF9F1C;
+  --page-accent: #7B2CBF;
+  --page-accent-2: #7B2CBF;
+}
+
+body.page-signup {
+  --page-bg: #F7F0FF;
+  --page-surface: #ffffff;
+  --page-text: #000000;
+  --page-muted: rgba(0, 0, 0, 0.65);
+  --page-primary: #FF6B00;
+  --page-primary-2: #FF9F1C;
+  --page-accent: #7B2CBF;
+  --page-accent-2: #7B2CBF;
+}
+
+body.page-loading {
+  --page-bg: #FFF8F0; /* Cream background to allow black text visibility */
+  --page-surface: #ffffff;
+  --page-text: #000000;
+  --page-muted: rgba(0, 0, 0, 0.65);
+  --page-primary: #FF6B00;
+  --page-primary-2: #FF9F1C;
+  --page-accent: #7B2CBF;
+  --page-accent-2: #7B2CBF;
+}
+
+body.page-rider {
+  --page-bg: #EEF7FF;
+  --page-surface: #ffffff;
+  --page-text: #000000;
+  --page-muted: rgba(0, 0, 0, 0.65);
+  --page-primary: #FF6B00;
+  --page-primary-2: #FF9F1C;
+  --page-accent: #7B2CBF;
+  --page-accent-2: #7B2CBF;
+}
+
+/* Apply per-page variables globally */
+body {
+  background: var(--page-bg);
+  color: #000000 !important;
+  --bg: var(--page-bg);
+  --surface: var(--page-surface);
+  --text: #000000;
+  --muted: var(--page-muted);
+  --primary: var(--page-primary);
+  --primary-2: var(--page-primary-2);
+  --accent: var(--page-accent);
+  --accent-2: var(--page-accent-2);
+}
